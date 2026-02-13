@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffccd5, #ffc2d1);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+}
+
+h1 {
+  color: #d6336c;
+  font-size: 40px;
+}
+
+.buttons {
+  margin-top: 30px;
+  position: relative;
+  height: 200px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.2s;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  left: 30%;
+}
+
+#noBtn {
+  background: #6c757d;
+  color: white;
+  left: 60%;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 26px;
+  color: #c9184a;
+  display: none;
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+
+  <div id="message">Yayyy! I knew it ❤️🥹</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+// move NO button randomly
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 100);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// shrink NO button
+let size = 18;
+noBtn.addEventListener("mouseover", () => {
+  size -= 1;
+  noBtn.style.fontSize = size + "px";
+});
+
+// YES button grows
+yesBtn.addEventListener("mouseover", () => {
+  yesBtn.style.transform = "scale(1.2)";
+});
+
+// when YES clicked
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <h1 style="text-align:center; margin-top:20%">Yay ❤️ You made my day 🥹💖</h1>
+    <p style="text-align:center;">Now you officially can't escape 😌</p>
+  `;
+});
+
+// floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
+
